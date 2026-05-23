@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NATU'MIEL — Miel Naturel de Côte d'Ivoire</title>
+  <meta name="description" content="Miel 100% naturel de Côte d'Ivoire. Disponible en bidons de 350ml, 500ml, 750ml et 1L. Livraison rapide, qualité premium."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --gold:    #F4B400;
+      --amber:   #FFB347;
+      --dark:    #111111;
+      --glass:   rgba(255,255,255,0.06);
+      --radius:  18px;
+      --trans:   all 0.4s cubic-bezier(0.25,0.8,0.25,1);
+      --icon:    rgba(255,255,255,0.75);
+    }
+    html { scroll-behavior:smooth; }
+    body {
+  font-family: 'Inter', sans-serif;
+  background: var(--dark);
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background:rgba(10,6,0,.72);
+      pointer-events:none;
+      z-index:-1;
+    }
+    img { max-width:100%; display:block; }
+    a  { text-decoration:none; color:inherit; }
+    button { cursor:pointer; border:none; outline:none; font-family:inherit; }
+
+    /* Icônes Lucide */
+    .icon { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .icon svg, .icon i svg { width:1.15em; height:1.15em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .icon-gold { color:var(--gold); }
+    .icon-box {
+      width:40px; height:40px; border-radius:10px;
+      background:rgba(244,180,0,.12);
+      border:1px solid rgba(244,180,0,.25);
+      color:var(--gold);
+    }
+    .icon-box svg { width:20px; height:20px; }
+
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:#111; }
+    ::-webkit-scrollbar-thumb { background:var(--gold); border-radius:10px; }
+
+    .gold { color:var(--gold); }
+    .section-label {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:.68rem; letter-spacing:4px; text-transform:uppercase;
+      color:var(--gold); margin-bottom:16px;
+    }
+    .section-label::before {
+      content:''; display:block; width:28px; height:1px; background:var(--gold);
+    }
+    .section-title {
+      font-family:'Poppins',sans-serif;
+      font-size:clamp(2rem,4.5vw,3.2rem);
+      font-weight:800; line-height:1.1; color:#fff;
+    }
+    .section-title span { color:var(--gold); }
+    .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:14px 32px; border-radius:50px;
+      font-size:.875rem; font-weight:600; letter-spacing:.5px;
+      transition:var(--trans);
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      color:#111;
+      box-shadow:0 0 30px rgba(244,180,0,.25);
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 0 50px rgba(244,180,0,.45); }
+    .btn-outline {
+      background:transparent;
+      border:1.5px solid rgba(244,180,0,.5);
+      color:var(--gold);
+    }
+    .btn-outline:hover { background:rgba(244,180,0,.08); border-color:var(--gold); }
+
+    #loader {
+      position:fixed; inset:0; z-index:9999; background:#111;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+      transition:opacity .6s ease;
+    }
+    #loader.hide { opacity:0; pointer-events:none; }
+    .loader-brand {
+      font-family:'Poppins',sans-serif; font-size:1.8rem; font-weight:800;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .loader-bar { width:180px; height:2px; background:rgba(255,255,255,.1); border-radius:2px; overflow:hidden; }
+    .loader-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--amber)); animation:fill 1.4s ease forwards; }
+    @keyframes fill { from{width:0} to{width:100%} }
+
+    nav {
+      position:fixed; top:16px; left:24px; right:24px; z-index:500;
+      padding:0 28px;
+      background:linear-gradient(135deg,rgba(17,17,17,.82),rgba(28,22,12,.68));
+      backdrop-filter:blur(26px);
+      -webkit-backdrop-filter:blur(26px);
+      border:1px solid rgba(244,180,0,.16);
+      border-radius:999px;
+      box-shadow:0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between;
+      height:68px; transition:var(--trans);
+    }
+    nav::before {
+      content:'';
+      position:absolute; inset:1px;
+      border-radius:inherit;
+      background:linear-gradient(90deg,rgba(244,180,0,.12),transparent 35%,rgba(255,179,71,.1));
+      pointer-events:none;
+      opacity:.7;
+    }
+    nav.scrolled {
+      top:10px;
+      background:linear-gradient(135deg,rgba(17,17,17,.94),rgba(21,17,10,.9));
+      border-color:rgba(244,180,0,.28);
+      box-shadow:0 16px 46px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
+    }
+    .nav-logo {
+      font-family:'Poppins',sans-serif; font-size:1.3rem; font-weight:800;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .nav-links {
+      display:flex; align-items:center; gap:6px;
+      padding:6px;
+      background:rgba(7,7,7,.72);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      box-shadow:0 12px 32px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .nav-links a {
+      font-size:.82rem; font-weight:500; letter-spacing:.5px;
+      color:rgba(255,255,255,.7); transition:color .3s;
+      position:relative; padding:9px 16px;
+      border-radius:999px;
+      isolation:isolate;
+      transition:color .3s ease, background .3s ease, box-shadow .3s ease;
+    }
+    .nav-links a::before {
+      content:'';
+      position:absolute; inset:0;
+      border-radius:inherit;
+      background:linear-gradient(135deg,rgba(244,180,0,.18),rgba(255,179,71,.08));
+      border:1px solid rgba(244,180,0,.24);
+      box-shadow:0 8px 22px rgba(244,180,0,.12);
+      opacity:0;
+      transition:opacity .3s ease;
+      z-index:-1;
+    }
+    .nav-links a::after {
+      content:'';
+      position:absolute; left:50%; bottom:5px;
+      width:0; height:2px; border-radius:999px;
+      background:linear-gradient(90deg,var(--gold),var(--amber));
+      box-shadow:0 0 14px rgba(244,180,0,.55);
+      transform:translateX(-50%);
+      transition:width .3s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+    .nav-links a:hover::before, .nav-links a.active::before { opacity:1; }
+    .nav-links a:hover::after, .nav-links a.active::after { width:18px; }
+    .nav-actions { display:flex; align-items:center; gap:12px; }
+    .nav-icon-btn {
+      width:40px; height:40px; border-radius:50%;
+      background:var(--glass); border:1px solid rgba(255,255,255,.1);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--icon); transition:var(--trans); position:relative;
+    }
+    .nav-icon-btn svg { width:18px; height:18px; }
+    .nav-icon-btn:hover { background:rgba(244,180,0,.15); border-color:var(--gold); color:var(--gold); }
+    .cart-badge {
+      position:absolute; top:-4px; right:-4px;
+      width:18px; height:18px; border-radius:50%;
+      background:var(--gold); color:#111;
+      font-size:.6rem; font-weight:800;
+      display:none; align-items:center; justify-content:center;
+    }
+    .cart-badge.show { display:flex; animation:pop .3s ease; }
+    @keyframes pop { 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; padding:4px; }
+    .hamburger span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; }
+
+    .mobile-menu {
+      display:none; position:fixed; top:96px; left:24px; right:24px; z-index:490;
+      background:rgba(17,17,17,.98); backdrop-filter:blur(20px);
+      padding:24px 32px; flex-direction:column; gap:20px;
+      border:1px solid rgba(244,180,0,.14);
+      border-radius:22px;
+      box-shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-size:1rem; color:rgba(255,255,255,.8); padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+
+    .search-bar {
+      display:none; position:fixed; top:96px; left:24px; right:24px; z-index:400;
+      background:rgba(17,17,17,.97); padding:16px 40px;
+      border:1px solid rgba(244,180,0,.14); border-radius:22px; backdrop-filter:blur(20px);
+      box-shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    .search-bar.open { display:block; }
+    .search-bar input {
+      width:100%; background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12); border-radius:50px;
+      padding:10px 24px; color:#fff; font-size:.9rem; outline:none;
+      font-family:'Inter',sans-serif;
+    }
+
+    #hero {
+      min-height:100vh; display:flex; align-items:center;
+      position:relative; overflow:hidden; padding-top:96px;
+    }
+    .hero-bg { position:absolute; inset:0; z-index:0; }
+    .hero-bg-gradient {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(244,180,0,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 70%, rgba(255,179,71,.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0a0600 0%, #111111 40%, #0d0800 100%);
+    }
+    .blob {
+      position:absolute; border-radius:50%;
+      filter:blur(60px); pointer-events:none; opacity:.35;
+      animation:float 8s ease-in-out infinite;
+    }
+    .blob-1 { width:500px; height:500px; background:rgba(244,180,0,.15); top:-100px; right:-100px; }
+    .blob-2 { width:300px; height:300px; background:rgba(255,130,0,.12); bottom:100px; left:-50px; animation-delay:-3s; }
+    .blob-3 { width:200px; height:200px; background:rgba(244,180,0,.08); top:40%; left:40%; animation-delay:-6s; }
+    @keyframes float {
+      0%,100% { transform:translateY(0) scale(1); }
+      50% { transform:translateY(-30px) scale(1.05); }
+    }
+    .hero-content {
+      position:relative; z-index:10; max-width:720px;
+      margin:0 auto; text-align:center;
+      transform:translateY(-34px);
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(244,180,0,.12); border:1px solid rgba(244,180,0,.3);
+      padding:6px 16px; border-radius:30px;
+      font-size:.72rem; letter-spacing:3px; text-transform:uppercase;
+      color:var(--gold); margin-bottom:28px;
+    }
+    .hero-badge .icon svg { width:14px; height:14px; }
+    .hero-title {
+      font-family:'Poppins',sans-serif;
+      font-size:clamp(3rem,6vw,5.2rem);
+      font-weight:900; line-height:1.05; margin-bottom:24px;
+    }
+    .hero-title .line-1 { color:#fff; display:block; }
+    .hero-title .line-2 {
+      display:block;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .hero-sub {
+      font-size:1.05rem; color:rgba(255,255,255,.72);
+      max-width:42ch; margin:0 auto 40px; line-height:1.75;
+    }
+    .hero-cta { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+    .hero-visual {
+      position:absolute; right:5%; top:50%; transform:translateY(-50%);
+      z-index:5; pointer-events:none;
+    }
+    .hero-visual-left {
+      right:auto; left:5%;
+      transform:translateY(-50%);
+      opacity:1;
+    }
+    .jar-container {
+      position:relative; width:min(320px,45vw);
+      animation:jarFloat 5s ease-in-out infinite;
+    }
+    @keyframes jarFloat {
+      0%,100% { transform:translateY(0) rotate(-1deg); }
+      50% { transform:translateY(-18px) rotate(1deg); }
+    }
+    .jar-img {
+      width:min(280px,42vw); height:auto; display:block; margin:0 auto;
+      filter:drop-shadow(0 30px 60px rgba(244,180,0,.45));
+      object-fit:contain;
+    }
+    .jar-glow {
+      position:absolute; bottom:-20px; left:50%; transform:translateX(-50%);
+      width:200px; height:40px;
+      background:radial-gradient(ellipse,rgba(244,180,0,.4),transparent 70%);
+      filter:blur(15px);
+    }
+    .float-tag {
+      position:absolute;
+      background:rgba(17,17,17,.88); border:1px solid rgba(244,180,0,.22);
+      backdrop-filter:blur(16px);
+      border-radius:14px; padding:10px 14px;
+      display:flex; align-items:center; gap:12px;
+      box-shadow:0 12px 40px rgba(0,0,0,.4);
+    }
+    .float-tag .ft-text { font-size:.72rem; line-height:1.4; }
+    .float-tag .ft-text strong { display:block; color:#fff; font-size:.8rem; font-weight:600; }
+    .float-tag .ft-text span { color:rgba(255,255,255,.5); }
+    .tag-1 { top:10%; right:-60px; animation:tagFloat 6s ease-in-out infinite; }
+    .tag-2 { bottom:20%; left:-80px; animation:tagFloat 7s ease-in-out infinite .5s; }
+    .tag-3 { bottom:20%; left:-80px; animation:tagFloat 5.5s ease-in-out infinite 1s; }
+    .tag-4 { top:10%; right:-60px; animation:tagFloat 6.5s ease-in-out infinite .8s; }
+    .hero-visual-left .tag-1 { right:auto; left:-58px; }
+    .hero-visual-left .tag-2 { left:auto; right:-88px; }
+    @keyframes tagFloat {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-10px); }
+    }
+    .scroll-hint {
+      position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      font-size:.72rem; font-weight:800; letter-spacing:4px; text-transform:uppercase;
+      color:#fff;
+      text-shadow:0 2px 12px rgba(0,0,0,.85);
+      animation:scrollBounce 2s ease-in-out infinite; z-index:10;
+    }
+    .scroll-hint span {
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(17,17,17,.72);
+      border:1px solid rgba(244,180,0,.35);
+      color:var(--gold);
+    }
+    .scroll-line { width:2px; height:46px; background:linear-gradient(to bottom,var(--gold),rgba(255,255,255,.65),transparent); }
+    @keyframes scrollBounce {
+      0%,100% { transform:translateX(-50%) translateY(0); }
+      50% { transform:translateX(-50%) translateY(6px); }
+    }
+
+    #trust {
+      padding:20px 0;
+      background:linear-gradient(90deg,rgba(244,180,0,.06),rgba(255,179,71,.06),rgba(244,180,0,.06));
+      border-top:1px solid rgba(244,180,0,.1);
+      border-bottom:1px solid rgba(244,180,0,.1);
+      overflow:hidden;
+    }
+    .trust-track {
+      display:flex; gap:48px; align-items:center;
+      animation:marquee 25s linear infinite; white-space:nowrap;
+    }
+    .trust-item {
+      display:flex; align-items:center; gap:8px;
+      font-size:.8rem; color:rgba(255,255,255,.6); flex-shrink:0;
+    }
+    .trust-item svg { width:16px; height:16px; stroke:var(--gold); flex-shrink:0; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    #products { padding:100px 0; }
+    .products-header { text-align:center; margin-bottom:60px; }
+    .products-header p { color:rgba(255,255,255,.55); max-width:480px; margin:16px auto 0; font-size:.95rem; }
+    .filter-tabs { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:48px; }
+    .filter-tab {
+      padding:8px 22px; border-radius:30px;
+      font-size:.78rem; font-weight:600;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+      color:rgba(255,255,255,.6); transition:var(--trans);
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background:rgba(244,180,0,.15); border-color:rgba(244,180,0,.5); color:var(--gold);
+    }
+    .products-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:26px;
+      align-items:stretch;
+    }
+    .prod-card {
+      background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(244,180,0,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); overflow:hidden;
+      transition:var(--trans); position:relative;
+      display:grid;
+      grid-template-columns:minmax(190px,42%) 1fr;
+      min-height:300px;
+    }
+    .prod-card:hover {
+      transform:translateY(-8px);
+      border-color:rgba(244,180,0,.3);
+      box-shadow:0 30px 80px rgba(0,0,0,.4);
+    }
+    .prod-img-wrap {
+      position:relative; min-height:100%; padding:42px 24px 28px;
+      background:
+        radial-gradient(ellipse at center, rgba(244,180,0,.18), transparent 68%),
+        linear-gradient(160deg,rgba(244,180,0,.08),rgba(255,255,255,.02));
+      display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+      border-right:1px solid rgba(255,255,255,.07);
+    }
+    .prod-img {
+      max-height:178px; max-width:116px; margin:auto; z-index:1; position:relative;
+      filter:drop-shadow(0 18px 34px rgba(244,180,0,.28));
+      transition:transform .4s ease;
+    }
+    .prod-card:hover .prod-img { transform:scale(1.06) translateY(-4px); }
+    .prod-img-1 { max-height:146px; max-width:94px; }
+    .prod-img-2 { max-height:168px; max-width:106px; }
+    .prod-img-3 { max-height:190px; max-width:120px; }
+    .prod-img-4 { max-height:214px; max-width:136px; }
+    .prod-badges {
+      position:absolute; top:18px; left:18px;
+      display:flex; flex-direction:column; gap:6px; z-index:2;
+    }
+    .badge {
+      padding:3px 10px; border-radius:20px;
+      font-size:.6rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    }
+    .badge-natural { background:rgba(34,197,94,.2); color:#4ade80; border:1px solid rgba(34,197,94,.3); }
+    .badge-pure { background:rgba(244,180,0,.2); color:var(--gold); border:1px solid rgba(244,180,0,.3); }
+    .badge-bio { background:rgba(96,165,250,.2); color:#93c5fd; border:1px solid rgba(96,165,250,.3); }
+    .badge-best { background:rgba(239,68,68,.2); color:#fca5a5; border:1px solid rgba(239,68,68,.3); }
+    .wishlist-btn {
+      position:absolute; top:14px; right:14px;
+      width:34px; height:34px; border-radius:50%;
+      background:rgba(17,17,17,.8); border:1px solid rgba(255,255,255,.1);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--icon); transition:var(--trans); opacity:0; z-index:3;
+    }
+    .wishlist-btn svg { width:16px; height:16px; }
+    .wishlist-btn:hover, .wishlist-btn.active { background:rgba(244,180,0,.2); border-color:var(--gold); color:var(--gold); opacity:1; }
+    .prod-card:hover .wishlist-btn { opacity:1; }
+    .prod-body {
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .prod-choice {
+      width:max-content;
+      max-width:100%;
+      padding:5px 11px;
+      border-radius:999px;
+      background:rgba(244,180,0,.12);
+      border:1px solid rgba(244,180,0,.28);
+      color:var(--gold);
+      font-size:.62rem;
+      font-weight:800;
+      letter-spacing:1.3px;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+    .prod-volume { font-size:.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+    .prod-name { font-family:'Poppins',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:8px; }
+    .prod-desc { font-size:.82rem; color:rgba(255,255,255,.5); line-height:1.7; margin-bottom:20px; }
+    .prod-footer { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .prod-price { font-family:'Poppins',sans-serif; font-size:1.3rem; font-weight:800; color:var(--gold); }
+    .prod-price .unit { font-size:.7rem; color:rgba(255,255,255,.4); font-weight:400; }
+    .prod-qty { display:flex; align-items:center; gap:8px; }
+    .qty-btn {
+      width:28px; height:28px; border-radius:50%;
+      background:rgba(255,255,255,.08); color:#fff; font-size:1rem; font-weight:600;
+    }
+    .qty-btn:hover { background:rgba(244,180,0,.2); color:var(--gold); }
+    .qty-val { font-size:.9rem; font-weight:600; min-width:20px; text-align:center; }
+    .add-btn {
+      width:100%; padding:12px;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      color:#111; font-size:.82rem; font-weight:700;
+      border-radius:12px; transition:var(--trans);
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .add-btn svg { width:16px; height:16px; stroke:#111; }
+    .add-btn:hover { transform:scale(1.02); box-shadow:0 0 20px rgba(244,180,0,.35); }
+    .add-btn.added { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; }
+    .add-btn.added svg { stroke:#fff; }
+    .prod-delivery {
+      display:flex; align-items:center; gap:6px; margin-top:10px;
+      font-size:.72rem; color:rgba(255,255,255,.4);
+    }
+    .prod-delivery .icon svg { width:14px; height:14px; stroke:#4ade80; }
+
+    #guide, #uses, #delivery, #packs, #blog { padding:90px 0; }
+    #guide, #delivery, #packs {
+      background:linear-gradient(180deg,transparent,rgba(244,180,0,.035),transparent);
+    }
+    .section-head { text-align:center; margin-bottom:46px; }
+    .section-head p {
+      color:rgba(255,255,255,.55);
+      max-width:560px;
+      margin:16px auto 0;
+      font-size:.95rem;
+      line-height:1.7;
+    }
+    .guide-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:18px;
+    }
+    .guide-card, .use-card, .delivery-card, .pack-card, .blog-card {
+      background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(244,180,0,.025));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      transition:var(--trans);
+      position:relative;
+      overflow:hidden;
+    }
+    .guide-card:hover, .use-card:hover, .delivery-card:hover, .pack-card:hover, .blog-card:hover {
+      transform:translateY(-6px);
+      border-color:rgba(244,180,0,.28);
+      box-shadow:0 24px 70px rgba(0,0,0,.34);
+    }
+    .guide-card { padding:22px; }
+    .guide-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .guide-size {
+      font-family:'Poppins',sans-serif;
+      font-size:1.55rem;
+      font-weight:900;
+      color:var(--gold);
+    }
+    .guide-icon, .use-icon, .blog-icon {
+      width:44px; height:44px; border-radius:14px;
+      background:rgba(244,180,0,.12);
+      border:1px solid rgba(244,180,0,.24);
+      color:var(--gold);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .guide-icon svg, .use-icon svg, .blog-icon svg { width:21px; height:21px; }
+    .guide-card h3, .use-card h3, .pack-card h3, .blog-card h3 {
+      font-family:'Poppins',sans-serif;
+      font-size:1rem;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .guide-card p, .use-card p, .pack-card p, .blog-card p {
+      color:rgba(255,255,255,.55);
+      font-size:.84rem;
+      line-height:1.7;
+    }
+    .guide-link {
+      display:inline-flex; align-items:center; gap:6px;
+      margin-top:18px;
+      color:var(--gold);
+      font-size:.78rem;
+      font-weight:800;
+      background:none;
+    }
+    .guide-link svg { width:15px; height:15px; }
+    .uses-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:22px;
+    }
+    .use-card { padding:26px; min-height:210px; }
+    .use-icon { margin-bottom:18px; }
+    .delivery-layout {
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:stretch;
+    }
+    .delivery-card { padding:30px; }
+    .delivery-card h3 {
+      font-family:'Poppins',sans-serif;
+      font-size:1.15rem;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+    .delivery-card p {
+      color:rgba(255,255,255,.55);
+      font-size:.9rem;
+      line-height:1.75;
+      margin-bottom:22px;
+    }
+    .zone-grid {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:22px;
+    }
+    .zone-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.055);
+      border:1px solid rgba(255,255,255,.09);
+      color:rgba(255,255,255,.72);
+      font-size:.78rem;
+      font-weight:700;
+    }
+    .zone-pill svg { width:14px; height:14px; stroke:var(--gold); }
+    .delivery-steps {
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      height:100%;
+    }
+    .delivery-step {
+      flex:1;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:18px;
+      border-radius:16px;
+      background:rgba(255,255,255,.035);
+      border:1px solid rgba(255,255,255,.075);
+    }
+    .delivery-step-num {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      color:#111;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'Poppins',sans-serif;
+      font-weight:900;
+      flex-shrink:0;
+    }
+    .delivery-step strong {
+      display:block;
+      font-size:.9rem;
+      margin-bottom:4px;
+    }
+    .delivery-step span {
+      color:rgba(255,255,255,.52);
+      font-size:.8rem;
+      line-height:1.6;
+    }
+    .float-whatsapp {
+      position:fixed;
+      right:24px;
+      bottom:24px;
+      z-index:650;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#25d366,#16a34a);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 18px 44px rgba(37,211,102,.34), 0 0 0 8px rgba(37,211,102,.1);
+      transition:var(--trans);
+    }
+    .float-whatsapp:hover {
+      transform:translateY(-4px) scale(1.04);
+      box-shadow:0 22px 58px rgba(37,211,102,.45), 0 0 0 10px rgba(37,211,102,.12);
+    }
+    .float-whatsapp svg { width:27px; height:27px; stroke:#fff; }
+    .packs-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:24px;
+    }
+    .pack-card { padding:28px; }
+    .pack-card.featured {
+      border-color:rgba(244,180,0,.34);
+      background:linear-gradient(160deg,rgba(244,180,0,.12),rgba(255,255,255,.035));
+    }
+    .pack-label {
+      display:inline-flex;
+      padding:5px 12px;
+      border-radius:999px;
+      background:rgba(244,180,0,.13);
+      border:1px solid rgba(244,180,0,.28);
+      color:var(--gold);
+      font-size:.62rem;
+      font-weight:900;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .pack-list {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin:20px 0 24px;
+    }
+    .pack-list span {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:rgba(255,255,255,.68);
+      font-size:.84rem;
+    }
+    .pack-list svg { width:15px; height:15px; stroke:#4ade80; }
+    .pack-btn {
+      width:100%;
+      padding:12px 16px;
+      border-radius:12px;
+      background:rgba(244,180,0,.12);
+      border:1px solid rgba(244,180,0,.32);
+      color:var(--gold);
+      font-size:.82rem;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition:var(--trans);
+    }
+    .pack-btn:hover {
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      color:#111;
+    }
+    .pack-btn:hover svg { stroke:#111; }
+    .blog-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:24px;
+    }
+    .blog-card { padding:26px; }
+    .blog-meta {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--gold);
+      font-size:.68rem;
+      font-weight:800;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .blog-icon { margin-bottom:18px; }
+
+    #why { padding:100px 0; }
+    .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .why-visual { position:relative; display:flex; align-items:center; justify-content:center; }
+    .why-main-img {
+      width:min(200px,40vw); filter:drop-shadow(0 20px 60px rgba(244,180,0,.35));
+    }
+    .why-ring {
+      position:absolute; border-radius:50%;
+      border:1px solid rgba(244,180,0,.12);
+      animation:spin 20s linear infinite;
+    }
+    .ring-1 { width:320px; height:320px; }
+    .ring-2 { width:420px; height:420px; animation-direction:reverse; animation-duration:28s; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    .why-dot { position:absolute; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px var(--gold); }
+    .why-list { display:flex; flex-direction:column; gap:28px; }
+    .why-item {
+      display:flex; gap:20px; align-items:flex-start;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07);
+      border-radius:16px; padding:22px; transition:var(--trans);
+    }
+    .why-item:hover { border-color:rgba(244,180,0,.25); background:rgba(244,180,0,.04); }
+    .why-icon {
+      width:48px; height:48px; border-radius:14px; flex-shrink:0;
+      background:linear-gradient(135deg,rgba(244,180,0,.2),rgba(255,179,71,.1));
+      border:1px solid rgba(244,180,0,.2);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold);
+    }
+    .why-icon svg { width:22px; height:22px; }
+    .why-text h3 { font-family:'Poppins',sans-serif; font-size:1rem; font-weight:700; margin-bottom:6px; }
+    .why-text p { font-size:.85rem; color:rgba(255,255,255,.55); line-height:1.7; }
+
+    #process { padding:100px 0; background:linear-gradient(180deg,transparent,rgba(244,180,0,.03),transparent); }
+    .process-header { text-align:center; margin-bottom:60px; }
+    .process-header p { color:rgba(255,255,255,.5); max-width:440px; margin:14px auto 0; }
+    .process-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; position:relative; }
+    .process-steps::before {
+      content:''; position:absolute; top:44px; left:12%; right:12%; height:1px;
+      background:linear-gradient(90deg,transparent,rgba(244,180,0,.3),transparent);
+      pointer-events:none;
+    }
+    .process-step { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 20px; }
+    .step-num {
+      width:88px; height:88px; border-radius:50%;
+      background:linear-gradient(135deg,rgba(244,180,0,.15),rgba(244,180,0,.05));
+      border:1px solid rgba(244,180,0,.25);
+      display:flex; align-items:center; justify-content:center; margin-bottom:22px; z-index:1;
+    }
+    .step-num .num-inner { font-family:'Poppins',sans-serif; font-size:1.8rem; font-weight:800; color:var(--gold); }
+    .step-icon-wrap { color:var(--gold); margin-bottom:4px; }
+    .step-icon-wrap svg { width:28px; height:28px; }
+    .step-title { font-family:'Poppins',sans-serif; font-size:1rem; font-weight:700; margin-bottom:8px; }
+    .step-text { font-size:.82rem; color:rgba(255,255,255,.5); line-height:1.65; }
+
+    #testimonials { padding:100px 0; }
+    .testi-header { text-align:center; margin-bottom:60px; }
+    .testi-header p { color:rgba(255,255,255,.5); margin:14px auto 0; }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+    .testi-card {
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07);
+      border-radius:var(--radius); padding:28px; transition:var(--trans); position:relative; overflow:hidden;
+    }
+    .testi-card:hover { border-color:rgba(244,180,0,.2); }
+    .testi-stars { display:flex; gap:2px; color:var(--gold); margin-bottom:14px; }
+    .testi-stars svg { width:14px; height:14px; fill:var(--gold); stroke:var(--gold); }
+    .testi-text { font-size:.88rem; color:rgba(255,255,255,.65); line-height:1.75; font-style:italic; margin-bottom:20px; }
+    .testi-author { display:flex; align-items:center; gap:12px; }
+    .testi-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; font-weight:700; color:#111; font-family:'Poppins',sans-serif;
+    }
+    .testi-info .name { font-weight:700; font-size:.88rem; }
+    .testi-info .loc { font-size:.72rem; color:rgba(255,255,255,.4); display:flex; align-items:center; gap:4px; }
+    .testi-info .loc svg { width:12px; height:12px; stroke:rgba(255,255,255,.4); }
+
+    #stats {
+      padding:80px 0;
+      background:linear-gradient(135deg,rgba(244,180,0,.06),rgba(255,179,71,.04));
+      border-top:1px solid rgba(244,180,0,.1);
+      border-bottom:1px solid rgba(244,180,0,.1);
+    }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:40px; text-align:center; }
+    .stat-num {
+      font-family:'Poppins',sans-serif; font-size:3rem; font-weight:900;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; display:block;
+    }
+    .stat-label { font-size:.82rem; color:rgba(255,255,255,.5); margin-top:6px; }
+
+    #faq { padding:100px 0; }
+    .faq-wrap { max-width:720px; margin:0 auto; }
+    .faq-header { text-align:center; margin-bottom:50px; }
+    .faq-item { border-bottom:1px solid rgba(255,255,255,.07); overflow:hidden; }
+    .faq-q {
+      width:100%; display:flex; align-items:center; justify-content:space-between;
+      padding:22px 0; background:none; text-align:left;
+      font-size:.95rem; font-weight:600; color:#fff;
+    }
+    .faq-q:hover, .faq-q.open { color:var(--gold); }
+    .faq-icon {
+      width:28px; height:28px; border-radius:50%;
+      background:rgba(244,180,0,.1); border:1px solid rgba(244,180,0,.2);
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+      color:var(--gold); transition:var(--trans);
+    }
+    .faq-icon svg { width:14px; height:14px; }
+    .faq-q.open .faq-icon { background:var(--gold); color:#111; transform:rotate(45deg); }
+    .faq-q.open .faq-icon svg { stroke:#111; }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+    .faq-a p { padding:0 0 20px; font-size:.88rem; color:rgba(255,255,255,.55); line-height:1.75; }
+
+    #newsletter {
+      padding:80px 0;
+      background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(244,180,0,.07), transparent 70%);
+    }
+    .newsletter-box { max-width:540px; margin:0 auto; text-align:center; }
+    .newsletter-box h2 { font-family:'Poppins',sans-serif; font-size:2rem; font-weight:800; margin-bottom:14px; }
+    .newsletter-box p { color:rgba(255,255,255,.55); margin-bottom:28px; font-size:.9rem; }
+    .newsletter-form {
+      display:flex; gap:10px; background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1); border-radius:50px; padding:6px;
+    }
+    .newsletter-form input {
+      flex:1; background:none; border:none; outline:none;
+      color:#fff; font-size:.88rem; padding:8px 16px; font-family:'Inter',sans-serif;
+    }
+    .newsletter-form button {
+      padding:10px 24px; border-radius:40px;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      color:#111; font-size:.82rem; font-weight:700;
+      display:inline-flex; align-items:center; gap:6px;
+    }
+
+    footer { padding:70px 0 30px; border-top:1px solid rgba(255,255,255,.06); }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:50px; margin-bottom:50px; }
+    .footer-brand {
+      font-family:'Poppins',sans-serif; font-size:1.4rem; font-weight:800;
+      background:linear-gradient(135deg,var(--gold),var(--amber));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; margin-bottom:14px;
+    }
+    .footer-about { font-size:.85rem; color:rgba(255,255,255,.45); line-height:1.75; margin-bottom:22px; }
+    .footer-socials { display:flex; gap:10px; }
+    .social-btn {
+      width:38px; height:38px; border-radius:50%;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--icon); transition:var(--trans);
+    }
+    .social-btn svg { width:18px; height:18px; }
+    .social-btn:hover { background:rgba(244,180,0,.15); border-color:rgba(244,180,0,.4); color:var(--gold); }
+    .footer-col h4 { font-family:'Poppins',sans-serif; font-size:.88rem; font-weight:700; margin-bottom:18px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-col ul li a { font-size:.82rem; color:rgba(255,255,255,.45); transition:color .3s; }
+    .footer-col ul li a:hover { color:var(--gold); }
+    .footer-bottom {
+      display:flex; justify-content:space-between; align-items:center;
+      padding-top:24px; border-top:1px solid rgba(255,255,255,.06);
+      flex-wrap:wrap; gap:12px;
+    }
+    .footer-bottom p { font-size:.78rem; color:rgba(255,255,255,.3); }
+    .footer-badges { display:flex; gap:10px; flex-wrap:wrap; }
+    .footer-badge {
+      padding:4px 12px; border-radius:20px;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+      font-size:.7rem; color:rgba(255,255,255,.4);
+      display:flex; align-items:center; gap:6px;
+    }
+    .footer-badge svg { width:12px; height:12px; stroke:var(--gold); }
+
+    .cart-overlay {
+      position:fixed; inset:0; z-index:800; background:rgba(0,0,0,.6);
+      backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:opacity .35s;
+    }
+    .cart-overlay.show { opacity:1; pointer-events:auto; }
+    .cart-panel {
+      position:fixed; top:0; right:0; bottom:0; z-index:900;
+      width:min(420px,100vw); background:#161616;
+      border-left:1px solid rgba(255,255,255,.08);
+      display:flex; flex-direction:column;
+      transform:translateX(100%); transition:transform .4s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .cart-panel.open { transform:translateX(0); }
+    .cart-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:22px 24px; border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .cart-header h2 { font-family:'Poppins',sans-serif; font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:8px; }
+    .cart-close {
+      width:36px; height:36px; border-radius:50%;
+      background:rgba(255,255,255,.06); color:#fff;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .cart-close:hover { background:rgba(244,180,0,.15); color:var(--gold); }
+    .cart-items { flex:1; overflow-y:auto; padding:16px; }
+    .cart-empty {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      min-height:200px; gap:14px; color:rgba(255,255,255,.35); text-align:center;
+    }
+    .cart-empty .icon svg { width:48px; height:48px; stroke:rgba(255,255,255,.25); }
+    .cart-item-row {
+      display:flex; gap:14px; align-items:center;
+      padding:14px; border-radius:14px;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06);
+      margin-bottom:10px;
+    }
+    .ci-thumb { width:48px; height:48px; object-fit:contain; flex-shrink:0; }
+    .ci-info { flex:1; }
+    .ci-name { font-size:.88rem; font-weight:600; }
+    .ci-vol { font-size:.72rem; color:rgba(255,255,255,.4); margin:4px 0; }
+    .ci-price { font-size:.9rem; font-weight:700; color:var(--gold); }
+    .ci-remove { background:none; color:rgba(255,255,255,.3); display:flex; }
+    .ci-remove:hover { color:#ef4444; }
+    .ci-remove svg { width:18px; height:18px; }
+    .cart-footer { padding:20px 24px; border-top:1px solid rgba(255,255,255,.07); }
+    .coupon-row { display:flex; gap:8px; margin-bottom:16px; }
+    .coupon-input {
+      flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+      border-radius:10px; padding:9px 14px; color:#fff; font-size:.82rem; outline:none;
+    }
+    .customer-fields {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      margin-bottom:16px;
+    }
+    .cart-field-hint {
+      grid-column:1/-1;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--gold);
+      font-size:.76rem;
+      font-weight:800;
+      margin-bottom:2px;
+    }
+    .cart-field-hint svg { width:16px; height:16px; animation:hintBounce 1.6s ease-in-out infinite; }
+    @keyframes hintBounce {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(4px); }
+    }
+    .customer-fields input, .customer-fields select {
+      min-width:0;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:10px;
+      padding:10px 12px;
+      color:#fff;
+      font-size:.8rem;
+      outline:none;
+      font-family:'Inter',sans-serif;
+    }
+    .customer-fields select {
+      appearance:none;
+      background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+      background-position:calc(100% - 16px) 50%, calc(100% - 10px) 50%;
+      background-size:6px 6px, 6px 6px;
+      background-repeat:no-repeat;
+      padding-right:30px;
+    }
+    .customer-fields option { background:#161616; color:#fff; }
+    .customer-fields input:focus, .customer-fields select:focus, .coupon-input:focus {
+      border-color:rgba(244,180,0,.45);
+      box-shadow:0 0 0 3px rgba(244,180,0,.08);
+    }
+    .coupon-btn {
+      padding:9px 16px; border-radius:10px;
+      background:rgba(244,180,0,.15); border:1px solid rgba(244,180,0,.3);
+      color:var(--gold); font-size:.78rem; font-weight:600;
+    }
+    .cart-summary { margin-bottom:16px; }
+    .summary-row {
+      display:flex; justify-content:space-between;
+      font-size:.85rem; color:rgba(255,255,255,.55); margin-bottom:8px;
+    }
+    .summary-row.total { font-size:1rem; font-weight:700; color:#fff; }
+    .summary-row.total .val { color:var(--gold); font-size:1.1rem; }
+    .checkout-btn-main {
+      width:100%; padding:15px;
+      background:linear-gradient(135deg,#00b3ff,#00d084);
+      color:#031316; font-size:.92rem; font-weight:700;
+      border-radius:14px; display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .checkout-btn-main svg { stroke:#031316; }
+    .checkout-btn-main:hover { transform:translateY(-1px); box-shadow:0 0 28px rgba(0,179,255,.25); }
+    .whatsapp-btn {
+      width:100%; padding:12px; margin-top:10px;
+      background:rgba(37,211,102,.12); border:1px solid rgba(37,211,102,.3);
+      color:#25d366; font-size:.85rem; font-weight:600; border-radius:14px;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .whatsapp-btn svg { stroke:#25d366; }
+
+    .toast {
+      position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px);
+      z-index:10000; background:#1a1a1a; border:1px solid rgba(244,180,0,.3);
+      border-radius:50px; padding:12px 24px;
+      display:flex; align-items:center; gap:10px;
+      font-size:.85rem; font-weight:600;
+      transition:transform .4s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* 3 abeilles */
+    .bee-float {
+      position:fixed; height:auto; z-index:999;
+      pointer-events:none;
+      transition:left 4s ease-in-out, top 4s ease-in-out;
+      will-change:left, top;
+    }
+    .bee-float.facing-left { transform:scaleX(-1); }
+    #bee-1 { width:90px; z-index:999; }
+    #bee-2 { width:70px; opacity:.9; z-index:998; }
+    #bee-3 { width:55px; opacity:.85; z-index:997; }
+
+    @media(max-width:1024px) {
+      .why-grid { grid-template-columns:1fr; }
+      .why-visual { display:none; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .hero-visual { display:none; }
+      .hero-content { max-width:100%; }
+      .products-grid { grid-template-columns:1fr; max-width:780px; margin:0 auto; }
+      .guide-grid, .uses-grid, .packs-grid, .blog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .delivery-layout { grid-template-columns:1fr; }
+    }
+    @media(max-width:768px) {
+      nav { top:10px; left:12px; right:12px; height:62px; padding:0 18px; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .mobile-menu { top:82px; left:12px; right:12px; padding:20px; }
+      .search-bar { top:82px; left:12px; right:12px; padding:14px 16px; }
+      .hero-content { transform:translateY(-18px); }
+      .process-steps::before { display:none; }
+      .footer-grid { grid-template-columns:1fr; }
+      .hero-cta { flex-direction:column; align-items:center; }
+      .products-grid { grid-template-columns:1fr; max-width:420px; margin:0 auto; }
+      .prod-card { display:block; min-height:0; }
+      .prod-img-wrap { min-height:220px; border-right:0; border-bottom:1px solid rgba(255,255,255,.07); }
+      .prod-body { padding:22px; }
+      .guide-grid, .uses-grid, .packs-grid, .blog-grid { grid-template-columns:1fr; }
+      #guide, #uses, #delivery, #packs, #blog { padding:70px 0; }
+      .delivery-card { padding:24px; }
+      .float-whatsapp { right:16px; bottom:16px; width:54px; height:54px; }
+      #bee-1 { width:65px; }
+      #bee-2 { width:50px; }
+      #bee-3 { width:40px; }
+    }
+    @media(max-width:480px) {
+      .bee-float { display:none; }
+      .customer-fields { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-brand">NATU'MIEL</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-msg">Message</span></div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">NATU'MIEL</a>
+  <div class="nav-links">
+    <a href="#products">Produits</a>
+    <a href="#why">Pourquoi nous</a>
+    <a href="#process">Processus</a>
+    <a href="#testimonials">Avis</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" type="button" onclick="toggleSearch()" title="Recherche">
+      <i data-lucide="search"></i>
+    </button>
+    <button class="nav-icon-btn" type="button" onclick="toggleWishlist()" title="Favoris">
+      <i data-lucide="heart"></i>
+    </button>
+    <button class="nav-icon-btn" type="button" onclick="openCart()" title="Panier">
+      <i data-lucide="shopping-bag"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+  <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" onclick="toggleMenu()">Produits</a>
+  <a href="#why" onclick="toggleMenu()">Pourquoi nous</a>
+  <a href="#process" onclick="toggleMenu()">Processus</a>
+  <a href="#testimonials" onclick="toggleMenu()">Avis clients</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+</div>
+
+<div class="search-bar" id="searchBar">
+  <input id="searchInput" type="search" placeholder="Rechercher un produit..." oninput="filterProducts(this.value)"/>
+</div>
+
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="line-1">Le goût pur</span>
+        <span class="line-2">de la nature</span>
+      </h1>
+      <p class="hero-sub">
+        Miel naturel récolté en Côte d'Ivoire, conditionné avec soin en bidons de 350ml à 1L. Sans additifs, sans compromis sur la qualité.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          <i data-lucide="shopping-cart"></i> Acheter maintenant
+        </button>
+        <button class="btn btn-outline" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Découvrir nos produits <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual hero-visual-left" aria-hidden="true">
+    <div class="jar-container">
+      <img class="jar-img" src="images/bidon-hero.png" alt=""/>
+      <div class="jar-glow"></div>
+      <div class="float-tag tag-1">
+        <span class="icon icon-box"><i data-lucide="leaf"></i></span>
+        <div class="ft-text">
+          <strong>100% Naturel</strong>
+          <span>Sans additifs</span>
+        </div>
+      </div>
+      <div class="float-tag tag-2">
+        <span class="icon icon-box"><i data-lucide="truck"></i></span>
+        <div class="ft-text">
+          <strong>Livraison 48h</strong>
+          <span>Abidjan & environs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="jar-container">
+      <img class="jar-img" src="images/bidon-hero.png" alt="Bidon de miel NATU'MIEL"/>
+      <div class="jar-glow"></div>
+      <div class="float-tag tag-3">
+        <span class="icon icon-box"><i data-lucide="star"></i></span>
+        <div class="ft-text">
+          <strong>4.9/5 étoiles</strong>
+          <span>500+ avis</span>
+        </div>
+      </div>
+      <div class="float-tag tag-4">
+        <span class="icon icon-box"><i data-lucide="shield-check"></i></span>
+        <div class="ft-text">
+          <strong>Paiement sécurisé</strong>
+          <span>Wave & WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div id="trust">
+  <div class="trust-track" id="trustTrack"></div>
+</div>
+
+<section id="products">
+  <div class="container">
+    <div class="products-header reveal">
+      <div class="section-label">Collection</div>
+      <h2 class="section-title">Nos <span>Bidons</span> de Miel</h2>
+      <p>Miel naturel de Côte d'Ivoire, conditionné dans des bidons plastiques alimentaires hermétiques.</p>
+    </div>
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" type="button" onclick="filterTab(this,'all')">Tous les formats</button>
+      <button class="filter-tab" type="button" onclick="filterTab(this,'petit')">Petit format</button>
+      <button class="filter-tab" type="button" onclick="filterTab(this,'moyen')">Moyen format</button>
+      <button class="filter-tab" type="button" onclick="filterTab(this,'grand')">Grand format</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Guide d'achat</div>
+      <h2 class="section-title">Quel format <span>choisir ?</span></h2>
+      <p>Chaque format a son usage. Choisissez selon votre consommation, votre budget et les habitudes de votre foyer.</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card reveal">
+        <div class="guide-top">
+          <div class="guide-size">350ml</div>
+          <div class="guide-icon"><i data-lucide="sparkles"></i></div>
+        </div>
+        <h3>Format découverte</h3>
+        <p>Idéal pour tester le miel, offrir un petit format ou garder un bidon pratique à portée de main.</p>
+        <button class="guide-link" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Voir le produit <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+      <div class="guide-card reveal">
+        <div class="guide-top">
+          <div class="guide-size">500ml</div>
+          <div class="guide-icon"><i data-lucide="home"></i></div>
+        </div>
+        <h3>Le plus populaire</h3>
+        <p>Le bon équilibre pour une consommation régulière à la maison, au petit-déjeuner ou dans les boissons.</p>
+        <button class="guide-link" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Voir le produit <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+      <div class="guide-card reveal">
+        <div class="guide-top">
+          <div class="guide-size">750ml</div>
+          <div class="guide-icon"><i data-lucide="users"></i></div>
+        </div>
+        <h3>Format familial</h3>
+        <p>Parfait pour les familles, les recettes, les infusions et les usages plus fréquents au quotidien.</p>
+        <button class="guide-link" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Voir le produit <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+      <div class="guide-card reveal">
+        <div class="guide-top">
+          <div class="guide-size">1L</div>
+          <div class="guide-icon"><i data-lucide="briefcase"></i></div>
+        </div>
+        <h3>Meilleure valeur</h3>
+        <p>Le grand format économique pour les foyers, bureaux, petits commerces ou grands consommateurs.</p>
+        <button class="guide-link" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Voir le produit <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="uses">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Idées d'utilisation</div>
+      <h2 class="section-title">Un miel pour <span>chaque moment</span></h2>
+      <p>Quelques idées simples pour intégrer NATU'MIEL dans vos habitudes et profiter de son goût au quotidien.</p>
+    </div>
+    <div class="uses-grid">
+      <div class="use-card reveal">
+        <div class="use-icon"><i data-lucide="coffee"></i></div>
+        <h3>Boissons chaudes</h3>
+        <p>Dans le thé, les infusions ou le lait chaud, il apporte une douceur naturelle et réconfortante.</p>
+      </div>
+      <div class="use-card reveal">
+        <div class="use-icon"><i data-lucide="croissant"></i></div>
+        <h3>Petit-déjeuner</h3>
+        <p>Sur pain, crêpes, yaourt ou bouillie, c'est une touche gourmande facile à adopter.</p>
+      </div>
+      <div class="use-card reveal">
+        <div class="use-icon"><i data-lucide="chef-hat"></i></div>
+        <h3>Cuisine & recettes</h3>
+        <p>Utilisez-le pour sucrer, parfumer une sauce, équilibrer une marinade ou réussir vos pâtisseries.</p>
+      </div>
+      <div class="use-card reveal">
+        <div class="use-icon"><i data-lucide="heart-pulse"></i></div>
+        <h3>Bien-être quotidien</h3>
+        <p>Une cuillère dans une boisson tiède aide à adoucir les moments de fatigue ou de gorge sensible.</p>
+      </div>
+      <div class="use-card reveal">
+        <div class="use-icon"><i data-lucide="gift"></i></div>
+        <h3>Petite attention</h3>
+        <p>Un bidon de miel est un cadeau simple, utile et apprécié pour la famille ou les proches.</p>
+      </div>
+      <div class="use-card reveal">
+        <div class="use-icon"><i data-lucide="store"></i></div>
+        <h3>Usage professionnel</h3>
+        <p>Pour restaurants, bureaux ou revendeurs, les grands formats facilitent la gestion des stocks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Livraison</div>
+      <h2 class="section-title">Recevez votre miel <span>rapidement</span></h2>
+      <p>Commande simple, préparation soignée et livraison organisée selon votre zone. Pour toute précision, WhatsApp reste le moyen le plus rapide.</p>
+    </div>
+    <div class="delivery-layout">
+      <div class="delivery-card reveal">
+        <h3>Zones desservies</h3>
+        <p>Nous livrons principalement Abidjan et ses environs. Livraison à 1 000 FCFA dans les communes d'Abidjan, et 1 500 FCFA pour Bingerville et Bassam.</p>
+        <div class="zone-grid">
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Cocody</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Yopougon</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Marcory</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Treichville</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Plateau</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Abobo</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Koumassi</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Bingerville</span>
+          <span class="zone-pill"><i data-lucide="map-pin"></i> Bassam</span>
+        </div>
+      </div>
+      <div class="delivery-card reveal">
+        <h3>Commande en 3 étapes</h3>
+        <div class="delivery-steps">
+          <div class="delivery-step">
+            <div class="delivery-step-num">1</div>
+            <div>
+              <strong>Choisissez vos formats</strong>
+              <span>Ajoutez les bidons souhaités au panier selon votre besoin.</span>
+            </div>
+          </div>
+          <div class="delivery-step">
+            <div class="delivery-step-num">2</div>
+            <div>
+              <strong>Validez la commande</strong>
+              <span>Passez par WhatsApp pour confirmer les détails et la zone.</span>
+            </div>
+          </div>
+          <div class="delivery-step">
+            <div class="delivery-step-num">3</div>
+            <div>
+              <strong>Payez et recevez</strong>
+              <span>Paiement Wave CI disponible, puis livraison organisée rapidement.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Offres conseillées</div>
+      <h2 class="section-title">Des packs pour <span>acheter malin</span></h2>
+      <p>Ces combinaisons aident vos clients à commander selon leurs besoins. Elles peuvent aussi servir de base pour vos offres spéciales.</p>
+    </div>
+    <div class="packs-grid">
+      <div class="pack-card reveal">
+        <span class="pack-label">Découverte</span>
+        <h3>Pack Essai</h3>
+        <p>Pour découvrir NATU'MIEL ou faire plaisir à quelqu'un sans prendre un grand format.</p>
+        <div class="pack-list">
+          <span><i data-lucide="check"></i> 1 bidon 350ml</span>
+          <span><i data-lucide="check"></i> 1 bidon 500ml</span>
+        </div>
+        <button class="pack-btn" type="button" onclick="addPack('essai')">
+          Ajouter le pack <i data-lucide="shopping-cart"></i>
+        </button>
+      </div>
+      <div class="pack-card featured reveal">
+        <span class="pack-label">Recommandé</span>
+        <h3>Pack Famille</h3>
+        <p>Le choix confortable pour les maisons où le miel est utilisé plusieurs fois par semaine.</p>
+        <div class="pack-list">
+          <span><i data-lucide="check"></i> 1 bidon 750ml</span>
+          <span><i data-lucide="check"></i> 1 bidon 1L</span>
+        </div>
+        <button class="pack-btn" type="button" onclick="addPack('famille')">
+          Ajouter le pack <i data-lucide="shopping-cart"></i>
+        </button>
+      </div>
+      <div class="pack-card reveal">
+        <span class="pack-label">Stock</span>
+        <h3>Pack Pro</h3>
+        <p>Idéal pour les bureaux, petits commerces, restaurants ou clients qui consomment beaucoup.</p>
+        <div class="pack-list">
+          <span><i data-lucide="check"></i> Plusieurs bidons 1L</span>
+          <span><i data-lucide="check"></i> Commande via WhatsApp</span>
+        </div>
+        <button class="pack-btn" type="button" onclick="addPack('pro')">
+          Ajouter le pack <i data-lucide="shopping-cart"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Conseils miel</div>
+      <h2 class="section-title">Astuces pour <span>mieux consommer</span></h2>
+      <p>Des contenus courts et utiles pour rassurer, éduquer et donner envie d'utiliser le miel plus souvent.</p>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card reveal">
+        <div class="blog-meta">Guide pratique</div>
+        <div class="blog-icon"><i data-lucide="list-checks"></i></div>
+        <h3>5 façons simples d'utiliser le miel au quotidien</h3>
+        <p>Boissons, tartines, recettes, marinades et petites routines : quelques idées faciles à mettre en place.</p>
+      </article>
+      <article class="blog-card reveal">
+        <div class="blog-meta">Qualité</div>
+        <div class="blog-icon"><i data-lucide="badge-check"></i></div>
+        <h3>Comment reconnaître un bon miel ?</h3>
+        <p>Texture, parfum, conservation et habitudes d'achat : les repères simples qui inspirent confiance.</p>
+      </article>
+      <article class="blog-card reveal">
+        <div class="blog-meta">Conseil</div>
+        <div class="blog-icon"><i data-lucide="thermometer"></i></div>
+        <h3>Miel et boissons chaudes : les bons gestes</h3>
+        <p>Pour préserver le goût du miel, mieux vaut l'ajouter dans une boisson tiède plutôt que trop chaude.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-visual">
+        <div class="why-ring ring-1"><div class="why-dot" style="top:-4px;left:50%;transform:translateX(-50%)"></div></div>
+        <div class="why-ring ring-2"><div class="why-dot" style="bottom:-4px;left:50%;transform:translateX(-50%)"></div></div>
+        <img class="why-main-img" src="images/bidon-500ml.png" alt="Miel NATU'MIEL"/>
+      </div>
+      <div>
+        <div class="section-label reveal">Pourquoi NATU'MIEL</div>
+        <h2 class="section-title reveal" style="margin-bottom:32px">Ce qui nous <span>différencie</span></h2>
+        <div class="why-list">
+          <div class="why-item reveal">
+            <div class="why-icon"><i data-lucide="leaf"></i></div>
+            <div class="why-text">
+              <h3>100% Naturel, sans traitement</h3>
+              <p>Notre miel est récolté en Côte d'Ivoire et conditionné à froid. Aucun additif ni traitement chimique.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-icon"><i data-lucide="package"></i></div>
+            <div class="why-text">
+              <h3>4 formats pour tous les usages</h3>
+              <p>Du 350ml au 1L — choisissez selon vos besoins, maison ou professionnel.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-icon"><i data-lucide="truck"></i></div>
+            <div class="why-text">
+              <h3>Livraison rapide en 24-48h</h3>
+              <p>Abidjan et principales villes de Côte d'Ivoire.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-icon"><i data-lucide="message-circle"></i></div>
+            <div class="why-text">
+              <h3>Service client WhatsApp</h3>
+              <p>Réponse rapide pendant les heures ouvrables.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="process-header reveal">
+      <div class="section-label">Notre processus</div>
+      <h2 class="section-title">De la ruche <span>à votre table</span></h2>
+      <p>Un processus simple et transparent pour la meilleure qualité.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num"><span class="num-inner">01</span></div>
+        <div class="step-icon-wrap"><i data-lucide="flower-2"></i></div>
+        <div class="step-title">Récolte naturelle</div>
+        <div class="step-text">Apiculteurs locaux en Côte d'Ivoire.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num"><span class="num-inner">02</span></div>
+        <div class="step-icon-wrap"><i data-lucide="microscope"></i></div>
+        <div class="step-title">Contrôle qualité</div>
+        <div class="step-text">Pureté et authenticité vérifiées.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num"><span class="num-inner">03</span></div>
+        <div class="step-icon-wrap"><i data-lucide="package"></i></div>
+        <div class="step-title">Conditionnement</div>
+        <div class="step-text">Bidons 350ml à 1L hermétiques.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num"><span class="num-inner">04</span></div>
+        <div class="step-icon-wrap"><i data-lucide="truck"></i></div>
+        <div class="step-title">Livraison chez vous</div>
+        <div class="step-text">Expédition soignée et rapide.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header reveal">
+      <div class="section-label">Témoignages</div>
+      <h2 class="section-title">Ce que disent <span>nos clients</span></h2>
+      <p>Plus de 500 clients nous font confiance.</p>
+    </div>
+    <div class="testi-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="500" data-suffix="+">0</span>
+        <div class="stat-label">Clients satisfaits</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="98" data-suffix="%">0</span>
+        <div class="stat-label">% de clients qui recommandent</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="4" data-suffix="">0</span>
+        <div class="stat-label">Formats disponibles</div>
+      </div>
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="48" data-suffix="h">0</span>
+        <div class="stat-label">Heures de livraison max</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="faq-wrap">
+      <div class="faq-header reveal">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Questions <span>fréquentes</span></h2>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-box reveal">
+      <div class="section-label" style="justify-content:center">Newsletter</div>
+      <h2>Offres exclusives <span class="gold">& nouveautés</span></h2>
+      <p>Promotions et conseils directement dans votre boîte mail.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Votre adresse email..." id="newsletterEmail"/>
+        <button type="button" onclick="subscribeNewsletter()">
+          S'abonner <i data-lucide="send"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">NATU'MIEL</div>
+        <p class="footer-about">Miel 100% naturel de Côte d'Ivoire, conditionné avec soin.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a href="#" class="social-btn" title="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" class="social-btn" title="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" class="social-btn" title="TikTok"><i data-lucide="music-2"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Produits</h4>
+        <ul>
+          <li><a href="#products">Bidon 350ml</a></li>
+          <li><a href="#products">Bidon 500ml</a></li>
+          <li><a href="#products">Bidon 750ml</a></li>
+          <li><a href="#products">Bidon 1L</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#why">À propos</a></li>
+          <li><a href="#process">Notre processus</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Politique de livraison</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Email</a></li>
+          <li><a href="#">Abidjan, CI</a></li>
+          <li><a href="#">Lun–Sam 8h–20h</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NATU'MIEL — Tous droits réservés.</p>
+      <div class="footer-badges">
+        <span class="footer-badge"><i data-lucide="lock"></i> Paiement sécurisé</span>
+        <span class="footer-badge"><i data-lucide="badge-check"></i> Qualité garantie</span>
+        <span class="footer-badge"><i data-lucide="truck"></i> Livraison rapide</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2><i data-lucide="shopping-bag"></i> Mon Panier</h2>
+    <button class="cart-close" type="button" onclick="closeCart()"><i data-lucide="x"></i></button>
+  </div>
+  <div class="cart-items" id="cartItemsWrap">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="icon"><i data-lucide="shopping-bag"></i></span>
+      <p>Votre panier est vide</p>
+      <button class="btn btn-primary" style="font-size:.8rem;padding:10px 24px;" type="button"
+        onclick="closeCart(); document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Voir les produits
+      </button>
+    </div>
+    <div id="cartItemsList"></div>
+  </div>
+  <div class="cart-footer">
+    <div class="customer-fields" id="customerFields" style="display:none">
+      <div class="cart-field-hint"><i data-lucide="arrow-down"></i> Remplissez vos informations pour finaliser la commande</div>
+      <input type="text" id="customerName" placeholder="Nom"/>
+      <input type="tel" id="customerPhone" placeholder="Téléphone"/>
+      <select id="customerArea" onchange="updateCartUI()">
+        <option value="">Choisir la commune</option>
+        <option value="Cocody">Cocody - 1 000 FCFA</option>
+        <option value="Yopougon">Yopougon - 1 000 FCFA</option>
+        <option value="Marcory">Marcory - 1 000 FCFA</option>
+        <option value="Treichville">Treichville - 1 000 FCFA</option>
+        <option value="Plateau">Plateau - 1 000 FCFA</option>
+        <option value="Abobo">Abobo - 1 000 FCFA</option>
+        <option value="Koumassi">Koumassi - 1 000 FCFA</option>
+        <option value="Bingerville">Bingerville - 1 500 FCFA</option>
+        <option value="Bassam">Bassam - 1 500 FCFA</option>
+      </select>
+      <input type="text" id="customerNote" placeholder="Note livraison (facultatif)"/>
+    </div>
+    <div class="coupon-row">
+      <input type="text" class="coupon-input" id="couponInput" placeholder="Code promo facultatif (ex: MIEL10)"/>
+      <button class="coupon-btn" type="button" onclick="applyCoupon()">Appliquer</button>
+    </div>
+    <div class="cart-summary" id="cartSummary" style="display:none">
+      <div class="summary-row"><span>Sous-total</span><span id="subtotalVal">0 FCFA</span></div>
+      <div class="summary-row"><span>Livraison</span><span id="deliveryVal">Choisir commune</span></div>
+      <div class="summary-row" id="discountRow" style="display:none"><span>Remise</span><span id="discountVal" style="color:#4ade80"></span></div>
+      <div class="summary-row total"><span>Total</span><span class="val" id="totalVal">0 FCFA</span></div>
+    </div>
+    <button class="checkout-btn-main" id="checkoutBtn" style="display:none" type="button" onclick="payWithWave()">
+      <i data-lucide="smartphone"></i> Payer avec Wave CI
+    </button>
+    <button class="whatsapp-btn" id="waBtn" style="display:none" type="button" onclick="orderWhatsApp()">
+      <i data-lucide="message-circle"></i> Commander via WhatsApp
+    </button>
+  </div>
+</div>
+
+<button class="float-whatsapp" type="button" onclick="contactWhatsApp()" title="Discuter sur WhatsApp" aria-label="Discuter sur WhatsApp">
+  <i data-lucide="message-circle"></i>
+</button>
+
+<img src="images/abeille.png" class="bee-float" id="bee-1" alt="" aria-hidden="true"/>
+<img src="images/abeille.png" class="bee-float" id="bee-2" alt="" aria-hidden="true"/>
+<img src="images/abeille.png" class="bee-float" id="bee-3" alt="" aria-hidden="true"/>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+const WHATSAPP_NUMBER = '2250708618973';
+const WAVE_PAYMENT_LINK = 'https://pay.wave.com/m/M_ci_bkG8aBBj7LBO/c/ci/';
+const DELIVERY_FEES = {
+  Cocody: 1000,
+  Yopougon: 1000,
+  Marcory: 1000,
+  Treichville: 1000,
+  Plateau: 1000,
+  Abobo: 1000,
+  Koumassi: 1000,
+  Bingerville: 1500,
+  Bassam: 1500,
+};
+
+const PRODUCTS = [
+  { id:1, name:'Miel Naturel', volume:'350ml', category:'petit', price:3500, img:'images/bidon-350ml.png', choice:'Format découverte',
+    desc:'Parfait pour une utilisation quotidienne.', badge_style:['natural','pure'] },
+  { id:2, name:'Miel Naturel', volume:'500ml', category:'moyen', price:5000, img:'images/bidon-500ml.png', choice:'Le plus populaire',
+    desc:'Le format le plus populaire.', badge_style:['natural','bio','best'] },
+  { id:3, name:'Miel Naturel', volume:'750ml', category:'moyen', price:7000, img:'images/bidon-750ml.png', choice:'Format familial',
+    desc:'Grand format économique.', badge_style:['natural','pure'] },
+  { id:4, name:'Miel Naturel', volume:'1 Litre', category:'grand', price:9500, img:'images/bidon-1l.png', choice:'Meilleure valeur',
+    desc:'Format professionnel.', badge_style:['natural','bio'] },
+];
+
+const BADGE_LABELS = { natural:'Naturel', pure:'100% Pur', bio:'Bio', best:'Bestseller' };
+const BADGE_CLASSES = { natural:'badge-natural', pure:'badge-pure', bio:'badge-bio', best:'badge-best' };
+
+const TESTIMONIALS = [
+  { name:'Aya K.', loc:'Abidjan', stars:5, text:'Le miel est excellent ! Mes enfants l\'adorent.', init:'A' },
+  { name:'Moussa D.', loc:'Plateau', stars:5, text:'On sent la différence avec le supermarché.', init:'M' },
+  { name:'Fatou B.', loc:'Yopougon', stars:5, text:'Épais, doré et délicieux pour la pâtisserie.', init:'F' },
+  { name:'Jean-Claude N.', loc:'Cocody', stars:5, text:'Service WhatsApp au top.', init:'J' },
+  { name:'Aminata S.', loc:'Marcory', stars:4, text:'Très bon miel, naturel et parfumé.', init:'A' },
+  { name:'Brice T.', loc:'Treichville', stars:5, text:'Livraison le lendemain matin !', init:'B' },
+];
+
+const FAQS = [
+  { q:'Le miel est-il vraiment 100% naturel ?', a:'Oui. Récolte locale, conditionnement à froid, sans additifs.' },
+  { q:'Quels formats disponibles ?', a:'350ml, 500ml, 750ml et 1 Litre en bidons alimentaires hermétiques.' },
+  { q:'Livraison ?', a:'24-48h selon la commune. Frais de livraison affichés automatiquement dans le panier.' },
+  { q:'Comment commander ?', a:'Panier sur le site ou WhatsApp depuis le panier.' },
+  { q:'Cristallisation ?', a:'Signe de pureté. Eau tiède 40°C max, pas de micro-ondes.' },
+  { q:'Codes promo ?', a:'Newsletter : MIEL10 (-10%), NATU15 (-15%).' },
+];
+
+const TRUST_ITEMS = [
+  { icon:'leaf', text:'Miel 100% naturel' },
+  { icon:'package', text:'4 formats disponibles' },
+  { icon:'truck', text:'Livraison 24-48h' },
+  { icon:'badge-check', text:'Qualité garantie' },
+  { icon:'shield', text:'Sans additifs' },
+  { icon:'map-pin', text:'Origine Côte d\'Ivoire' },
+  { icon:'message-circle', text:'Service WhatsApp' },
+  { icon:'lock', text:'Paiement sécurisé' },
+  { icon:'users', text:'500+ clients satisfaits' },
+];
+
+let cart = [], wishlist = [], discount = 0, quantities = {};
+
+function refreshIcons() {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1500);
+  renderTrust();
+  renderProducts(PRODUCTS);
+  renderTestimonials();
+  renderFAQ();
+  refreshIcons();
+  initReveal();
+  animateCounters();
+  initBeeFloat();
+  initNavSpy();
+});
+
+function initBeeFloat() {
+  const bees = [
+    { el: document.getElementById('bee-1'), interval: [4000, 3000], speed: 4 },
+  ].filter(b => b.el);
+
+  if (!bees.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bees.forEach((b, i) => {
+      b.el.style.left = (20 + i * 80) + 'px';
+      b.el.style.top = (25 + i * 12) + 'vh';
+    });
+    return;
+  }
+
+  const state = bees.map((b, i) => ({
+    el: b.el, interval: b.interval, speed: b.speed,
+    x: window.innerWidth * (0.15 + i * 0.12),
+    y: window.innerHeight * (0.2 + i * 0.15),
+    timer: null,
+  }));
+
+  function placeBee(s, x, y, flipLeft) {
+    s.el.style.transition = `left ${s.speed}s ease-in-out, top ${s.speed}s ease-in-out`;
+    s.el.style.left = x + 'px';
+    s.el.style.top = y + 'px';
+    s.el.classList.toggle('facing-left', flipLeft);
+  }
+
+  function randomTarget(s) {
+    const margin = 50;
+    const w = s.el.offsetWidth || 70;
+    const h = s.el.offsetHeight || 70;
+    const maxX = Math.max(margin, window.innerWidth - w - margin);
+    const maxY = Math.max(margin, window.innerHeight - h - margin);
+    const newX = margin + Math.random() * (maxX - margin);
+    const newY = margin + Math.random() * (maxY - margin);
+    const flipLeft = newX < s.x;
+    s.x = newX; s.y = newY;
+    placeBee(s, newX, newY, flipLeft);
+  }
+
+  function scheduleBee(s) {
+    const [base, extra] = s.interval;
+    s.timer = setTimeout(() => { randomTarget(s); scheduleBee(s); }, base + Math.random() * extra);
+  }
+
+  state.forEach((s, i) => {
+    placeBee(s, s.x, s.y, false);
+    setTimeout(() => { randomTarget(s); scheduleBee(s); }, i * 800);
+  });
+
+  window.addEventListener('resize', () => {
+    state.forEach(s => {
+      const w = s.el.offsetWidth || 70;
+      const h = s.el.offsetHeight || 70;
+      s.x = Math.min(s.x, window.innerWidth - w - 20);
+      s.y = Math.min(s.y, window.innerHeight - h - 20);
+      placeBee(s, s.x, s.y, s.el.classList.contains('facing-left'));
+    });
+  });
+}
+
+function renderTrust() {
+  const items = [...TRUST_ITEMS, ...TRUST_ITEMS];
+  document.getElementById('trustTrack').innerHTML = items.map(t =>
+    `<div class="trust-item"><i data-lucide="${t.icon}"></i><span>${t.text}</span></div>`
+  ).join('');
+}
+
+function renderProducts(list) {
+  document.getElementById('productsGrid').innerHTML = list.map(p => {
+    const qty = quantities[p.id] || 1;
+    const badgesHtml = (p.badge_style || []).map(s =>
+      `<span class="badge ${BADGE_CLASSES[s]}">${BADGE_LABELS[s]}</span>`
+    ).join('');
+    const wished = wishlist.includes(p.id);
+    return `
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <img class="prod-img prod-img-${p.id}" src="${p.img}" alt="Bidon ${p.volume}" loading="lazy"/>
+          <div class="prod-badges">${badgesHtml}</div>
+          <button class="wishlist-btn ${wished?'active':''}" type="button" onclick="toggleWishlistItem(${p.id},this)">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-choice">${p.choice}</div>
+          <div class="prod-volume">Bidon ${p.volume}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-desc">${p.desc}</div>
+          <div class="prod-footer">
+            <div class="prod-price">${p.price.toLocaleString('fr-FR')} <span class="unit">FCFA</span></div>
+            <div class="prod-qty">
+              <button class="qty-btn" type="button" onclick="changeQty(${p.id},-1)">−</button>
+              <span class="qty-val" id="qty-${p.id}">${qty}</span>
+              <button class="qty-btn" type="button" onclick="changeQty(${p.id},1)">+</button>
+            </div>
+          </div>
+          <button class="add-btn" type="button" id="addbtn-${p.id}" onclick="addToCart(${p.id})">
+            <i data-lucide="shopping-cart"></i> Ajouter au panier
+          </button>
+          <div class="prod-delivery">
+            <span class="icon"><i data-lucide="truck"></i></span>
+            Livraison selon commune
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  refreshIcons();
+}
+
+function changeQty(id, d) {
+  quantities[id] = Math.max(1, (quantities[id]||1) + d);
+  const el = document.getElementById('qty-'+id);
+  if (el) el.textContent = quantities[id];
+}
+
+function filterTab(btn, cat) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat));
+}
+
+function filterProducts(q) {
+  if (!q.trim()) { renderProducts(PRODUCTS); return; }
+  const query = q.toLowerCase();
+  renderProducts(PRODUCTS.filter(p => (p.name+' '+p.volume).toLowerCase().includes(query)));
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const qty = quantities[id] || 1;
+  const ex = cart.find(i => i.id === id);
+  if (ex) ex.qty += qty; else cart.push({...p, qty});
+  updateCartUI(); openCart();
+  const btn = document.getElementById('addbtn-'+id);
+  if (btn) {
+    btn.classList.add('added');
+    btn.innerHTML = '<i data-lucide="check"></i> Ajouté !';
+    refreshIcons();
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.innerHTML = '<i data-lucide="shopping-cart"></i> Ajouter au panier';
+      refreshIcons();
+    }, 1800);
+  }
+  showToast(p.name + ' ' + p.volume + ' ajouté au panier');
+}
+
+function removeFromCart(id) { cart = cart.filter(i => i.id !== id); updateCartUI(); }
+
+function addPack(type) {
+  const packs = {
+    essai: { name:'Pack Essai', items:[1,2] },
+    famille: { name:'Pack Famille', items:[3,4] },
+    pro: { name:'Pack Pro', items:[4,4,4] },
+  };
+  const pack = packs[type];
+  if (!pack) return;
+  pack.items.forEach(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const ex = cart.find(i => i.id === id);
+    if (ex) ex.qty += 1; else cart.push({...p, qty:1});
+  });
+  updateCartUI();
+  openCart();
+  showToast(pack.name + ' ajouté au panier');
+}
+
+function getDeliveryFee() {
+  const area = document.getElementById('customerArea')?.value || '';
+  return area ? (DELIVERY_FEES[area] || 0) : 0;
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,i) => s + i.price*i.qty, 0);
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  const discounted = Math.round(total * (1 - discount));
+  const deliveryFee = getDeliveryFee();
+  const grandTotal = discounted + deliveryFee;
+  const badge = document.getElementById('cartBadge');
+  count > 0 ? (badge.textContent = count, badge.classList.add('show')) : badge.classList.remove('show');
+
+  const empty = document.getElementById('cartEmpty');
+  const list = document.getElementById('cartItemsList');
+  const summary = document.getElementById('cartSummary');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const waBtn = document.getElementById('waBtn');
+  const customerFields = document.getElementById('customerFields');
+
+  if (!cart.length) {
+    empty.style.display = 'flex';
+    list.innerHTML = '';
+    summary.style.display = checkoutBtn.style.display = waBtn.style.display = 'none';
+    if (customerFields) customerFields.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  list.innerHTML = cart.map(i => `
+    <div class="cart-item-row">
+      <img class="ci-thumb" src="${i.img}" alt=""/>
+      <div class="ci-info">
+        <div class="ci-name">${i.name} ${i.volume}</div>
+        <div class="ci-vol">× ${i.qty}</div>
+        <div class="ci-price">${(i.price*i.qty).toLocaleString('fr-FR')} FCFA</div>
+      </div>
+      <button class="ci-remove" type="button" onclick="removeFromCart(${i.id})"><i data-lucide="trash-2"></i></button>
+    </div>
+  `).join('');
+
+  document.getElementById('subtotalVal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+  document.getElementById('deliveryVal').textContent = deliveryFee ? deliveryFee.toLocaleString('fr-FR') + ' FCFA' : 'Choisir commune';
+  document.getElementById('deliveryVal').style.color = deliveryFee ? '#4ade80' : 'rgba(255,255,255,.45)';
+  document.getElementById('totalVal').textContent = grandTotal.toLocaleString('fr-FR') + ' FCFA';
+  const dr = document.getElementById('discountRow');
+  if (discount > 0) {
+    dr.style.display = 'flex';
+    document.getElementById('discountVal').textContent = '−' + (total-discounted).toLocaleString('fr-FR') + ' FCFA';
+  } else dr.style.display = 'none';
+
+  summary.style.display = 'block';
+  if (customerFields) customerFields.style.display = 'grid';
+  checkoutBtn.style.display = waBtn.style.display = 'flex';
+  refreshIcons();
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('show');
+  document.getElementById('cartPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('show');
+  document.getElementById('cartPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  if (!code) { showToast('Code promo facultatif'); return; }
+  if (code === 'MIEL10') { discount = 0.1; showToast('Code MIEL10 — 10%'); }
+  else if (code === 'NATU15') { discount = 0.15; showToast('Code NATU15 — 15%'); }
+  else { showToast('Code invalide'); return; }
+  updateCartUI();
+}
+
+function payWithWave() {
+  if (!cart.length) return;
+  if (!document.getElementById('customerArea').value) {
+    showToast('Choisissez votre commune');
+    document.getElementById('customerArea').focus();
+    return;
+  }
+  if (WAVE_PAYMENT_LINK.includes('VOTRE_LIEN_WAVE_CI')) {
+    showToast('Ajoutez votre lien Wave CI dans le code');
+    return;
+  }
+  showToast('Redirection vers Wave CI...');
+  return window.open(WAVE_PAYMENT_LINK, '_blank', 'noopener');
+}
+
+function orderWhatsApp() {
+  const lines = cart.map(i => `• ${i.name} ${i.volume} ×${i.qty} = ${(i.price*i.qty).toLocaleString('fr-FR')} FCFA`);
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  const discounted = Math.round(total*(1-discount));
+  const deliveryFee = getDeliveryFee();
+  const name = document.getElementById('customerName').value.trim();
+  const phone = document.getElementById('customerPhone').value.trim();
+  const area = document.getElementById('customerArea').value.trim();
+  const note = document.getElementById('customerNote').value.trim();
+  if (!area) {
+    showToast('Ajoutez votre commune/quartier');
+    document.getElementById('customerArea').focus();
+    return;
+  }
+  const customer = [
+    name ? `*Nom :* ${name}` : '',
+    phone ? `*Téléphone :* ${phone}` : '',
+    `*Commune/quartier :* ${area}`,
+    note ? `*Note :* ${note}` : '',
+  ].filter(Boolean).join('\n');
+  const msg = `*Commande NATU'MIEL*\n\n${lines.join('\n')}\n\n*Sous-total :* ${discounted.toLocaleString('fr-FR')} FCFA\n*Livraison :* ${deliveryFee.toLocaleString('fr-FR')} FCFA\n*Total :* ${(discounted+deliveryFee).toLocaleString('fr-FR')} FCFA\n\n${customer}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function contactWhatsApp() {
+  const msg = `Bonjour NATU'MIEL, je souhaite avoir des informations sur vos formats de miel et la livraison.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function toggleWishlistItem(id, btn) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+    btn.classList.remove('active');
+    showToast('Retiré des favoris');
+  } else {
+    wishlist.push(id);
+    btn.classList.add('active');
+    showToast('Ajouté aux favoris');
+  }
+}
+function toggleWishlist() { showToast(wishlist.length + ' favori(s)'); }
+
+function renderTestimonials() {
+  document.getElementById('testiGrid').innerHTML = TESTIMONIALS.map(t => {
+    const stars = Array(5).fill(0).map((_,i) =>
+      `<i data-lucide="star" style="${i < t.stars ? '' : 'opacity:.25'}"></i>`
+    ).join('');
+    return `
+      <div class="testi-card reveal">
+        <div class="testi-stars">${stars}</div>
+        <p class="testi-text">${t.text}</p>
+        <div class="testi-author">
+          <div class="testi-avatar">${t.init}</div>
+          <div class="testi-info">
+            <div class="name">${t.name}</div>
+            <div class="loc"><i data-lucide="map-pin"></i> ${t.loc}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  initReveal();
+  refreshIcons();
+}
+
+function renderFAQ() {
+  document.getElementById('faqList').innerHTML = FAQS.map(f => `
+    <div class="faq-item">
+      <button class="faq-q" type="button" onclick="toggleFaq(this)">
+        <span>${f.q}</span>
+        <span class="faq-icon"><i data-lucide="plus"></i></span>
+      </button>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>
+  `).join('');
+  refreshIcons();
+}
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const open = btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.style.maxHeight = null;
+  });
+  if (!open) {
+    btn.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail').value.trim();
+  if (!email.includes('@')) { showToast('Email invalide'); return; }
+  showToast('Inscription réussie !');
+  document.getElementById('newsletterEmail').value = '';
+}
+
+let searchOpen = false;
+function toggleSearch() {
+  const bar = document.getElementById('searchBar');
+  searchOpen = !searchOpen;
+  bar.classList.toggle('open', searchOpen);
+  if (searchOpen) document.getElementById('searchInput').focus();
+  else document.getElementById('searchInput').value = '';
+}
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+function initNavSpy() {
+  const links = document.querySelectorAll('.nav-links a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => obs.observe(s));
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+}
+
+function animateCounters() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const timer = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = cur + suffix;
+        if (cur >= target) clearInterval(timer);
+      }, 25);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>
